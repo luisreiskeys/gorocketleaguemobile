@@ -1,50 +1,133 @@
-# Welcome to your Expo app 👋
+# Go Rocket League (Mobile)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile do projeto Go Rocket League, construído com Expo + React Native.
 
-## Get started
+Este app **usa módulos nativos** (ex.: mapas, anúncios, autenticação Apple), então o fluxo não é apenas Expo Go: em parte do desenvolvimento você vai precisar de **prebuild + run nativo**.
 
-1. Install dependencies
+## Stack principal
 
-   ```bash
-   npm install
-   ```
+- Expo SDK 54 + React Native
+- Expo Router (rotas por arquivos)
+- TypeScript
+- Zustand (estado global)
+- i18n (`i18n-js`)
+- SQLite local
+- Integrações nativas: `react-native-maps`, `react-native-google-mobile-ads`, `expo-apple-authentication`
 
-2. Start the app
+## Pré-requisitos
 
-   ```bash
-   npx expo start
-   ```
+- Node.js LTS
+- npm
+- Xcode (para iOS, macOS)
+- Android Studio + SDK (para Android)
+- Ambiente React Native/Expo configurado
 
-In the output, you'll find options to open the app in a
+## Instalação
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+No diretório `mobile/gorocketleague`:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Configuração de ambiente
 
-## Learn more
+As chaves do projeto são carregadas via `.env` e consumidas por `app.config.ts`.
 
-To learn more about developing your project with Expo, look at the following resources:
+Exemplo mínimo:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```env
+EXPO_PUBLIC_API_BASE_URL=http://localhost:3000/
+EXPO_PUBLIC_ADMIN_API_KEY=sua_chave
+EXPO_PUBLIC_COLYSEUS_WS_URL=http://localhost:3000
 
-## Join the community
+MAPS_API_KEY=sua_chave_google_maps
+APPLE_TEAM_ID=seu_team_id
+IOS_BUNDLE_IDENTIFIER=com.gorocketleague
+ANDROID_PACKAGE=com.gorocketleague
+APP_SCHEME=com.gorocketleague
 
-Join our community of developers creating universal apps.
+ADMOB_APP_ID_ANDROID=...
+ADMOB_APP_ID_IOS=...
+ADMOB_REWARDED_AD_UNIT_ID_IOS=...
+ADMOB_REWARDED_AD_UNIT_ID_ANDROID=...
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+GOOGLE_IOS_CLIENT_ID=...
+GOOGLE_ANDROID_CLIENT_ID=...
+GOOGLE_EXPO_CLIENT_ID=...
+```
+
+## Como rodar no dia a dia
+
+### 1) Subir o bundler
+
+```bash
+npx expo start
+```
+
+### 2) Abrir no dispositivo/emulador
+
+- `a` para Android (com emulador aberto)
+- `i` para iOS (com Simulator, no macOS)
+
+Ou rode direto:
+
+```bash
+npm run android
+npm run ios
+```
+
+## Quando usar prebuild
+
+Use `prebuild` quando houver mudanças de configuração nativa, como:
+
+- alterações no `app.config.ts` que impactam nativo
+- inclusão/remoção de plugins Expo
+- inclusão/remoção de libs nativas
+- mudanças em permissões/identificadores de app
+
+Comando:
+
+```bash
+npx expo prebuild
+```
+
+Depois execute:
+
+```bash
+npm run android
+# ou
+npm run ios
+```
+
+## Importante: Expo Go vs Development Build
+
+Como este projeto depende de recursos nativos, **nem tudo funciona no Expo Go**.
+Para testar funcionalidades como mapas/ads e demais integrações nativas, use **development build** (`expo run:android` / `expo run:ios`).
+
+## Scripts úteis
+
+- `npm run start` - inicia o Metro/Expo
+- `npm run android` - build/run Android nativo
+- `npm run ios` - build/run iOS nativo
+- `npm run web` - roda versão web
+- `npm run lint` - executa lint
+- `npm run seed:copy` - copia seed local de dados (quando disponível)
+
+## Estrutura resumida
+
+- `app/` - telas e rotas (Expo Router)
+- `components/` - componentes reutilizáveis
+- `lib/` - integrações, APIs, utilitários e regras de domínio
+- `store/` - estado global
+- `i18n/` - traduções
+- `assets/` - imagens, fontes e arquivos estáticos
+
+## Troubleshooting rápido
+
+- Mudou plugin/config nativa e quebrou build? Rode `npx expo prebuild` novamente.
+- Mudou `.env` e não refletiu? Reinicie com cache limpo:
+
+```bash
+npx expo start -c
+```
